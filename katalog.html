@@ -592,6 +592,21 @@
     // Konfigurasi nomor WhatsApp penjual (format internasional tanpa +, spasi, atau tanda hubung)
     const WHATSAPP_NUMBER = "6281234567890";
 
+    // Kurs konversi tetap USD ke IDR
+    const USD_TO_IDR = 18300;
+
+    const idrFormatter = new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function formatRupiah(hargaUSD) {
+      const hargaRupiah = hargaUSD * USD_TO_IDR;
+      return idrFormatter.format(hargaRupiah);
+    }
+
     const CATEGORY_ENDPOINTS = [
       "https://dummyjson.com/products/category/smartphones",
       "https://dummyjson.com/products/category/laptops",
@@ -696,6 +711,7 @@
       const [imgError, setImgError] = useState(false);
       const isOutOfStock = product.stock === 0;
       const brandName = product.brand || "Umum";
+      const formattedPrice = formatRupiah(product.price);
 
       const handleWhatsAppOrder = () => {
         if (isOutOfStock) return;
@@ -704,7 +720,7 @@
           `Halo GADGETORY, saya tertarik untuk memesan produk berikut:\n\n` +
           `Nama Produk: ${product.title}\n` +
           `Merek: ${brandName}\n` +
-          `Harga: $${product.price}\n\n` +
+          `Harga: ${formattedPrice}\n\n` +
           `Apakah produk ini masih tersedia? Terima kasih.`;
 
         const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -744,7 +760,7 @@
               <h3 className="product-title">{product.title}</h3>
 
               <div className="price-stock-row">
-                <span className="product-price">${product.price.toFixed(2)}</span>
+                <span className="product-price">{formattedPrice}</span>
                 <span className={`stock-badge ${isOutOfStock ? "out-of-stock" : "in-stock"}`}>
                   {isOutOfStock ? "Stok Habis" : `Stok: ${product.stock}`}
                 </span>
