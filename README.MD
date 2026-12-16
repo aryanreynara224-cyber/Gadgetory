@@ -90,7 +90,8 @@ gadgetory/
 
 ## 🌐 Live Demo
 
-Coming soon — Website akan dipublikasikan menggunakan GitHub Pages.
+github pages :  https://aryanreynara224-cyber.github.io/Gadgetory/
+vercel : gadgetory-snowy.vercel.app
 
 ## 👨‍💻 Developer
 
