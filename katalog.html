@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GADGETORY — Katalog Produk Elektronik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --color-primary: #0F2942;
+      --color-primary-hover: #1E3A8A;
+      --color-accent: #0284C7;
+      --color-wa: #15803D;
+      --color-wa-hover: #166534;
+      --color-bg: #F8FAFC;
+      --color-surface: #FFFFFF;
+      --color-surface-muted: #F1F5F9;
+      --color-border: #E2E8F0;
+      --color-text: #0F172A;
+      --color-text-muted: #475569;
+      --color-stock-ok-bg: #DCFCE7;
+      --color-stock-ok-text: #166534;
+      --color-stock-empty-bg: #FEE2E2;
+      --color-stock-empty-text: #991B1B;
+      --color-disabled-bg: #E2E8F0;
+      --color-disabled-text: #64748B;
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-card-hover: 0 8px 20px rgba(15, 41, 66, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3, .brand-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+      color: #FFFFFF;
+      padding: 48px 0;
+    }
+
+    .hero-content {
+      max-width: 640px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(2, 132, 199, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #E0F2FE;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: #E2E8F0;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background-color: var(--color-accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 24px;
+      border-radius: var(--radius-control);
+      transition: opacity 0.15s ease;
+    }
+
+    .hero-cta:hover {
+      opacity: 0.92;
+    }
+
+    /* Main Content */
+    .main-section {
+      flex: 1;
+      padding: 32px 0 56px;
+    }
+
+    /* Search & Filter */
+    .controls-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .search-box {
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--color-text);
+      background-color: var(--color-surface);
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-control);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 8px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--radius-pill);
+      border: 1px solid #CBD5E1;
+      background-color: var(--color-surface);
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:not(.active):hover {
+      border-color: var(--color-accent);
+      color: var(--color-primary);
+      background-color: #F0F9FF;
+    }
+
+    .filter-btn.active {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .catalog-meta {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    /* Product Card */
+    .product-card {
+      min-width: 0;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-image-wrap {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      background-color: var(--color-surface-muted);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .card-image-wrap.is-out-of-stock img {
+      opacity: 0.55;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: #E0F2FE;
+      color: #0369A1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      text-transform: capitalize;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .product-brand {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .product-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-text);
+      line-height: 1.4;
+      min-height: 44.8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-stock-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stock-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .stock-badge.in-stock {
+      background-color: var(--color-stock-ok-bg);
+      color: var(--color-stock-ok-text);
+    }
+
+    .stock-badge.out-of-stock {
+      background-color: var(--color-stock-empty-bg);
+      color: var(--color-stock-empty-text);
+    }
+
+    .card-footer {
+      padding: 0 16px 16px;
+    }
+
+    .wa-button {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: var(--radius-control);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .wa-button.active {
+      background-color: var(--color-wa);
+      color: #FFFFFF;
+    }
+
+    .wa-button.active:hover {
+      background-color: var(--color-wa-hover);
+    }
+
+    .wa-button:disabled {
+      background-color: var(--color-disabled-bg);
+      color: var(--color-disabled-text);
+      cursor: not-allowed;
+    }
+
+    /* Loading & Error States */
+    .status-box {
+      min-height: 260px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 48px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--color-border);
+      border-top-color: var(--color-accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .status-desc {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      max-width: 420px;
+    }
+
+    .retry-btn {
+      margin-top: 4px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: var(--radius-control);
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .retry-btn:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    .image-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      text-align: center;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--color-primary);
+      color: #E2E8F0;
+      padding: 24px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+    }
+
+    /* Tablet (>= 640px) */
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .hero-cta {
+        width: auto;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    /* Desktop (>= 1024px) */
+    @media (min-width: 1024px) {
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .controls-wrapper {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .search-box {
+        max-width: 360px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    /* Wide Desktop (>= 1280px) */
+    @media (min-width: 1280px) {
+      .container {
+        max-width: 1280px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <!-- React 18, ReactDOM 18, dan Babel Standalone via CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useCallback, useMemo } = React;
+
+    // Konfigurasi nomor WhatsApp penjual (format internasional tanpa +, spasi, atau tanda hubung)
+    const WHATSAPP_NUMBER = "6281234567890";
+
+    const CATEGORY_ENDPOINTS = [
+      "https://dummyjson.com/products/category/smartphones",
+      "https://dummyjson.com/products/category/laptops",
+      "https://dummyjson.com/products/category/tablets",
+      "https://dummyjson.com/products/category/mobile-accessories"
+    ];
+
+    const CATEGORIES = [
+      { label: "Semua", value: "Semua" },
+      { label: "Smartphones", value: "smartphones" },
+      { label: "Laptops", value: "laptops" },
+      { label: "Tablets", value: "tablets" },
+      { label: "Mobile Accessories", value: "mobile-accessories" }
+    ];
+
+    function Navbar() {
+      return (
+        <header className="navbar">
+          <div className="container navbar-inner">
+            <a href="#beranda" className="brand-logo">
+              GADGETORY
+            </a>
+            <nav aria-label="Navigasi utama">
+              <ul className="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#katalog">Katalog</a></li>
+              </ul>
+            </nav>
+          </div>
+        </header>
+      );
+    }
+
+    function HeroSection() {
+      return (
+        <section id="beranda" className="hero">
+          <div className="container">
+            <div className="hero-content">
+              <span className="hero-badge">Katalog Elektronik UMKM</span>
+              <h1>Temukan Perangkat Elektronik Terbaik di GADGETORY</h1>
+              <p>
+                Cek spesifikasi, harga, dan ketersediaan stok smartphone, laptop, tablet,
+                serta aksesoris elektronik dengan cepat, lalu pesan langsung melalui WhatsApp.
+              </p>
+              <a href="#katalog" className="hero-cta">
+                Lihat Katalog
+              </a>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function SearchFilter({
+      searchTerm,
+      onSearchChange,
+      selectedCategory,
+      onCategoryChange,
+      totalProducts
+    }) {
+      return (
+        <div>
+          <div className="controls-wrapper">
+            <div className="search-box">
+              <label htmlFor="product-search" className="sr-only">
+                Cari nama produk
+              </label>
+              <input
+                id="product-search"
+                type="search"
+                className="search-input"
+                placeholder="Cari nama produk (mis. iPhone, MacBook, iPad)..."
+                aria-label="Cari nama produk"
+                value={searchTerm}
+                onChange={(e) => onSearchChange(e.target.value)}
+              />
+            </div>
+
+            <div className="filter-row" role="group" aria-label="Filter kategori produk">
+              {CATEGORIES.map((category) => (
+                <button
+                  key={category.value}
+                  type="button"
+                  className={`filter-btn ${selectedCategory === category.value ? "active" : ""}`}
+                  aria-pressed={selectedCategory === category.value}
+                  onClick={() => onCategoryChange(category.value)}
+                >
+                  {category.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <p className="catalog-meta" aria-live="polite">
+            Menampilkan {totalProducts} produk
+          </p>
+        </div>
+      );
+    }
+
+    function ProductCard({ product }) {
+      const [imgError, setImgError] = useState(false);
+      const isOutOfStock = product.stock === 0;
+      const brandName = product.brand || "Umum";
+
+      const handleWhatsAppOrder = () => {
+        if (isOutOfStock) return;
+
+        const message =
+          `Halo GADGETORY, saya tertarik untuk memesan produk berikut:\n\n` +
+          `Nama Produk: ${product.title}\n` +
+          `Merek: ${brandName}\n` +
+          `Harga: $${product.price}\n\n` +
+          `Apakah produk ini masih tersedia? Terima kasih.`;
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      };
+
+      return (
+        <article className="product-card">
+          <div>
+            <div className={`card-image-wrap ${isOutOfStock ? "is-out-of-stock" : ""}`}>
+              {imgError ? (
+                <div className="image-fallback" role="img" aria-label={`Gambar ${product.title} tidak tersedia`}>
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <polyline points="21 15 16 10 5 21" />
+                  </svg>
+                  <span>Gambar tidak tersedia</span>
+                </div>
+              ) : (
+                <img
+                  src={product.thumbnail}
+                  alt={product.title}
+                  className="card-image"
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    setImgError(true);
+                  }}
+                />
+              )}
+              <span className="category-badge">{product.category.replace(/-/g, " ")}</span>
+            </div>
+
+            <div className="card-body">
+              <span className="product-brand">{brandName}</span>
+              <h3 className="product-title">{product.title}</h3>
+
+              <div className="price-stock-row">
+                <span className="product-price">${product.price.toFixed(2)}</span>
+                <span className={`stock-badge ${isOutOfStock ? "out-of-stock" : "in-stock"}`}>
+                  {isOutOfStock ? "Stok Habis" : `Stok: ${product.stock}`}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="card-footer">
+            <button
+              type="button"
+              className={`wa-button ${isOutOfStock ? "" : "active"}`}
+              disabled={isOutOfStock}
+              aria-disabled={isOutOfStock}
+              aria-label={isOutOfStock ? `${product.title} stok habis` : `Pesan ${product.title} via WhatsApp`}
+              onClick={!isOutOfStock ? handleWhatsAppOrder : undefined}
+            >
+              {isOutOfStock ? "Stok Habis" : "Pesan via WhatsApp"}
+            </button>
+          </div>
+        </article>
+      );
+    }
+
+    function ProductCatalog({ products }) {
+      return (
+        <div className="product-grid">
+          {products.map((item) => (
+            <ProductCard key={item.id} product={item} />
+          ))}
+        </div>
+      );
+    }
+
+    function Footer() {
+      return (
+        <footer className="footer">
+          <div className="container footer-inner">
+            <p><strong>GADGETORY</strong> — Katalog Elektronik UMKM</p>
+            <p>&copy; 2026 GADGETORY. Pemesanan langsung via WhatsApp.</p>
+          </div>
+        </footer>
+      );
+    }
+
+    function App() {
+      const [products, setProducts] = useState([]);
+      const [loading, setLoading] = useState(true);
+      const [error, setError] = useState(null);
+      const [searchTerm, setSearchTerm] = useState("");
+      const [selectedCategory, setSelectedCategory] = useState("Semua");
+
+      const fetchProducts = useCallback(async () => {
+        setLoading(true);
+        setError(null);
+
+        try {
+          const responses = await Promise.all(
+            CATEGORY_ENDPOINTS.map(async (url) => {
+              const response = await fetch(url);
+              if (!response.ok) {
+                throw new Error(`Gagal memuat data (status ${response.status})`);
+              }
+              return response.json();
+            })
+          );
+
+          const combinedProducts = responses.reduce(
+            (acc, data) => [...acc, ...(data.products || [])],
+            []
+          );
+          setProducts(combinedProducts);
+        } catch (err) {
+          setError(err.message || "Terjadi kesalahan saat mengambil data produk.");
+        } finally {
+          setLoading(false);
+        }
+      }, []);
+
+      useEffect(() => {
+        fetchProducts();
+      }, [fetchProducts]);
+
+      const filteredProducts = useMemo(() => {
+        const keyword = searchTerm.trim().toLowerCase();
+        return products.filter((product) => {
+          const matchesCategory =
+            selectedCategory === "Semua" || product.category === selectedCategory;
+          const matchesSearch =
+            keyword === "" || product.title.toLowerCase().includes(keyword);
+          return matchesCategory && matchesSearch;
+        });
+      }, [products, searchTerm, selectedCategory]);
+
+      const handleResetFilters = () => {
+        setSearchTerm("");
+        setSelectedCategory("Semua");
+      };
+
+      return (
+        <div className="app-shell">
+          <Navbar />
+          <HeroSection />
+          <main id="katalog" className="main-section">
+            <div className="container">
+              {loading && (
+                <div className="status-box" role="status" aria-live="polite">
+                  <div className="spinner" aria-hidden="true"></div>
+                  <p className="status-title">Memuat Katalog Produk...</p>
+                  <p className="status-desc">
+                    Sedang mengambil data terbaru dari kategori smartphones, laptops, tablets, dan mobile accessories.
+                  </p>
+                </div>
+              )}
+
+              {!loading && error && (
+                <div className="status-box" role="alert">
+                  <p className="status-title">Gagal Memuat Produk</p>
+                  <p className="status-desc">{error}</p>
+                  <button type="button" className="retry-btn" onClick={fetchProducts}>
+                    Coba Lagi
+                  </button>
+                </div>
+              )}
+
+              {!loading && !error && (
+                <>
+                  <SearchFilter
+                    searchTerm={searchTerm}
+                    onSearchChange={setSearchTerm}
+                    selectedCategory={selectedCategory}
+                    onCategoryChange={setSelectedCategory}
+                    totalProducts={filteredProducts.length}
+                  />
+
+                  {filteredProducts.length === 0 ? (
+                    <div className="status-box" role="status" aria-live="polite">
+                      <p className="status-title">Produk tidak ditemukan</p>
+                      <p className="status-desc">
+                        Coba gunakan kata kunci lain atau pilih kategori yang berbeda untuk melihat produk lainnya.
+                      </p>
+                      <button type="button" className="retry-btn" onClick={handleResetFilters}>
+                        Reset Pencarian
+                      </button>
+                    </div>
+                  ) : (
+                    <ProductCatalog products={filteredProducts} />
+                  )}
+                </>
+              )}
+            </div>
+          </main>
+          <Footer />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+
+</html>
+
