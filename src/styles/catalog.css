@@ -1,0 +1,380 @@
+/* Scoped Editorial Catalog Styles: GADGETORY */
+
+.catalog-page {
+  flex: 1;
+  background-color: var(--color-bg);
+}
+
+/* Editorial Top Band */
+.catalog-hero-band {
+  background-color: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
+  padding: 24px 0 28px;
+}
+
+.catalog-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+}
+
+.catalog-breadcrumb a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.18s ease;
+}
+
+.catalog-breadcrumb a:hover {
+  color: var(--color-accent-text);
+}
+
+.catalog-breadcrumb-sep {
+  color: var(--color-border-strong);
+  user-select: none;
+}
+
+.catalog-breadcrumb-current {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.catalog-header {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.catalog-header-main {
+  max-width: 660px;
+}
+
+.catalog-header h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.catalog-header p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+/* Integrated Control Bar */
+.catalog-control-bar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px 0;
+}
+
+.catalog-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.catalog-toolbar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.catalog-search-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+}
+
+.catalog-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.catalog-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 48px 0 42px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.catalog-search-input:focus-visible {
+  background-color: var(--color-surface);
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+/* Sembunyikan tombol clear bawaan WebKit agar tidak ganda */
+.catalog-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.catalog-clear-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.catalog-clear-btn:hover {
+  background-color: var(--color-surface-muted);
+  color: var(--color-primary);
+}
+
+.catalog-sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.catalog-sort-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.catalog-sort-select {
+  height: 44px;
+  flex: 1;
+  min-width: 190px;
+  padding: 0 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.catalog-sort-select:focus-visible {
+  background-color: var(--color-surface);
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.catalog-toolbar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Sharp Editorial Category Tabs inside Control Bar */
+.catalog-page .catalog-tab-btn {
+  border-radius: var(--radius-control);
+  border-color: var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  color: var(--color-text-muted);
+}
+
+.catalog-page .catalog-tab-btn:not(.active):hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--color-surface-muted);
+}
+
+.catalog-page .catalog-tab-btn.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+/* Meta bar */
+.catalog-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.catalog-meta-text {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.catalog-meta-text strong {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.catalog-reset-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.catalog-reset-link:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-muted);
+}
+
+/* Main Product Listing Area */
+.catalog-content {
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
+
+/* Card metadata & rating (shared .product-card/.card-image-wrap live in global.css) */
+.card-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.product-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.product-rating svg {
+  width: 13px;
+  height: 13px;
+  color: var(--color-rating-stroke);
+  fill: var(--color-rating-fill);
+}
+
+/* Loading Skeleton Grid (.skeleton-shimmer lives in global.css) */
+.skeleton-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.skeleton-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.skeleton-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: var(--radius-editorial);
+}
+
+.skeleton-line.short { width: 38%; }
+.skeleton-line.title { height: 16px; width: 88%; }
+.skeleton-line.price { height: 18px; width: 52%; margin-top: 6px; }
+.skeleton-btn { height: 44px; border-radius: var(--radius-control); margin-top: 6px; }
+
+/* Responsive */
+@media (min-width: 640px) {
+  .catalog-hero-band {
+    padding: 32px 0 34px;
+  }
+
+  .catalog-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .catalog-toolbar-top {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .catalog-sort-select {
+    flex: none;
+    width: 210px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .catalog-control-bar {
+    position: sticky;
+    top: 64px;
+    z-index: 15;
+  }
+
+  .catalog-toolbar-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .catalog-meta-bar {
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-breadcrumb a,
+  .catalog-search-input,
+  .catalog-clear-btn,
+  .catalog-sort-select,
+  .catalog-reset-link {
+    transition-duration: 0.01ms !important;
+  }
+}

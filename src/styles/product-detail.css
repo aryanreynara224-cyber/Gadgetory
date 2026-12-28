@@ -1,0 +1,420 @@
+/* Scoped Product Detail Page Styles — GADGETORY */
+
+.detail-page {
+  flex: 1;
+  padding: 28px 0 64px;
+}
+
+/* Breadcrumb */
+.detail-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 24px;
+}
+
+.detail-breadcrumb a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.detail-breadcrumb a:hover {
+  color: var(--color-accent-text);
+}
+
+.detail-breadcrumb-sep {
+  color: var(--color-border-strong);
+  user-select: none;
+}
+
+.detail-breadcrumb-current {
+  color: var(--color-primary);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+}
+
+/* Two-column Layout */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Gallery */
+.detail-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.detail-main-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.detail-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.2s ease;
+}
+
+.detail-main-img.is-out-of-stock {
+  opacity: 0.55;
+}
+
+.detail-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.detail-thumb-btn {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--color-border);
+  background-color: var(--color-surface-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.detail-thumb-btn:hover {
+  border-color: var(--color-accent);
+}
+
+.detail-thumb-btn.active {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+.detail-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Info Column */
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-cat-pill {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  text-transform: capitalize;
+}
+
+.detail-brand {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.detail-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.detail-rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.detail-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-rating svg {
+  width: 15px;
+  height: 15px;
+  color: var(--color-rating-stroke);
+  fill: var(--color-rating-fill);
+}
+
+.detail-price-box {
+  padding: 16px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.detail-price {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(22px, 2.8vw, 28px);
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+/* Specs */
+.detail-specs {
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+.detail-specs h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.detail-spec-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.detail-spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 12px;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-control);
+  font-size: 13.5px;
+}
+
+.detail-spec-label {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.detail-spec-value {
+  color: var(--color-text);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Actions */
+.detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.detail-actions-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-cart-feedback {
+  margin-top: 0;
+}
+
+.detail-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.detail-back-btn:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-tint);
+}
+
+/* Related Products */
+.detail-related {
+  margin-top: 48px;
+}
+
+.detail-related-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.detail-related-header h2 {
+  font-size: 20px;
+  color: var(--color-primary);
+}
+
+.detail-related-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-accent-text);
+  text-decoration: none;
+}
+
+.detail-related-link:hover {
+  text-decoration: underline;
+}
+
+/* Skeleton */
+.detail-skeleton-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+}
+
+.detail-skeleton-line {
+  height: 14px;
+  border-radius: var(--radius-editorial);
+}
+
+.detail-skeleton-line.sm { width: 32%; }
+.detail-skeleton-line.lg { height: 28px; width: 85%; }
+.detail-skeleton-line.price { height: 56px; width: 100%; border-radius: var(--radius-card); }
+.detail-skeleton-line.btn { height: 44px; width: 100%; border-radius: var(--radius-control); }
+
+/* ProductCard clickable links */
+.card-media-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-title-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-title-link:hover .product-title {
+  color: var(--color-accent-text);
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .detail-layout {
+    padding: 28px;
+  }
+
+  .detail-spec-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-actions {
+    flex-direction: column;
+  }
+
+  .detail-actions-primary {
+    flex-direction: row;
+  }
+
+  .detail-actions-primary .cart-add-btn,
+  .detail-actions-primary .wa-button {
+    flex: 1;
+  }
+
+  .detail-back-btn {
+    width: 100%;
+  }
+
+  .detail-breadcrumb-current {
+    max-width: 420px;
+  }
+}
+
+@media (min-width: 900px) {
+  .detail-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 36px;
+    padding: 36px;
+  }
+
+  .detail-main-media {
+    aspect-ratio: 1 / 1;
+    max-height: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-breadcrumb a,
+  .detail-main-img,
+  .detail-thumb-btn,
+  .detail-back-btn {
+    transition-duration: 0.01ms !important;
+  }
+}
+
